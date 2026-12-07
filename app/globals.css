@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 44 33% 97%;
+    --foreground: 226 39% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 226 39% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 226 39% 13%;
+    --primary: 219 100% 68%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 43 25% 94%;
+    --secondary-foreground: 226 30% 20%;
+    --muted: 43 20% 94%;
+    --muted-foreground: 226 10% 46%;
+    --accent: 38 92% 60%;
+    --accent-foreground: 226 30% 15%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 42 16% 87%;
+    --input: 42 16% 85%;
+    --ring: 219 100% 68%;
+    --radius: 0.85rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #c8d5ff;
+    color: #1b2359;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #d8d3c7 transparent;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #d8d3c7;
+    border-radius: 999px;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgba(69, 94, 214, 0.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .hero-wash {
+    background:
+      radial-gradient(ellipse 70% 60% at 15% 0%, rgba(200, 213, 255, 0.75), transparent 65%),
+      radial-gradient(ellipse 55% 50% at 100% 20%, rgba(251, 237, 203, 0.55), transparent 65%);
+  }
+
+  .paper-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+
+  .animate-in-up {
+    animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
